@@ -1,0 +1,16 @@
+FROM node:20-bullseye
+
+# install ffmpeg and python & pip for yt-dlp
+RUN apt-get update && apt-get install -y ffmpeg python3-pip && rm -rf /var/lib/apt/lists/*
+
+# install yt-dlp via pip
+RUN pip3 install yt-dlp
+
+WORKDIR /app
+COPY . .
+
+# Ensure downloads dir exists
+RUN mkdir -p /app/downloads
+
+EXPOSE 3000
+CMD ["node","server.js"]
